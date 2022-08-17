@@ -8,9 +8,19 @@ There are four provided dispatchers:
 - Dispatchers.Unconfined
 
 You can also create a new thread:
-`newSingleThreadContext(name: "anyName")`
+- `newSingleThreadContext(name: "anyName")`
 
 We can pass dispatchers into the launch method:
 ```
 GlobalScope.launch(Dispatchers.ANY) { }
+```
+
+You are able to easily switch contexts:
+```
+GlobalScope.launch(Dispatchers.IO) {
+    //perform network request (suspend fun)
+    withContext(Dispatchers.Main) {
+        //update UI
+    }
+}
 ```
