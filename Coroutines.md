@@ -52,8 +52,8 @@ GlobalScope.launch(Dispatchers.IO) {
 }
 ```
 
-## DI
+# Dependency Injection
 You want to inject Dispatchers (generally into your ViewModels), so you are able to inject a test dispatcher during Unit Testing.
 
-## Util
+# Utilities
 - Thread Name: `Thread.currentThread().name`
