@@ -1,5 +1,5 @@
 # Dependencies
-GH: https://github.com/Kotlin/kotlinx.coroutines
+Repo: https://github.com/Kotlin/kotlinx.coroutines
 
 ```
 def coroutines_version = x.y.z
