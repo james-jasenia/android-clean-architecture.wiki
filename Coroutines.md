@@ -1,3 +1,12 @@
+# Dependencies
+GH: https://github.com/Kotlin/kotlinx.coroutines
+
+```
+def coroutines_version = x.y.z
+implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:$coroutines_version"
+implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:$coroutines_version"
+```
+
 # Dispatchers
 Coroutine contexts describes the thread which the coroutine will be started in.
 
