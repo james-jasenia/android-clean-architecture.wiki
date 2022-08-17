@@ -26,3 +26,6 @@ GlobalScope.launch(Dispatchers.IO) {
     }
 }
 ```
+
+## DI
+You want to inject Dispatchers (generally into your ViewModels), so you are able to inject a test dispatcher during Unit Testing.
