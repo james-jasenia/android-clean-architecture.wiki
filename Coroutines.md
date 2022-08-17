@@ -1,7 +1,7 @@
 # Dispatchers
 Coroutine contexts describes the thread which the coroutine will be started in.
 
-### Contexts
+## Contexts
 There are four provided dispatchers:
 - Dispatchers.Main (UI)
 - Dispatchers.IO (Data/Network)
@@ -11,7 +11,7 @@ There are four provided dispatchers:
 You can also create a new thread:
 - `newSingleThreadContext(name: "anyName")`
 
-### Controlling Contexts
+## Controlling Contexts
 We can pass dispatchers into the launch method:
 ```
 GlobalScope.launch(Dispatchers.ANY) { }
