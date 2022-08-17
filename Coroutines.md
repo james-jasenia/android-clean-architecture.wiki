@@ -7,8 +7,24 @@ implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:$coroutines_versio
 implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:$coroutines_version"
 ```
 
+# Coroutines
+Multiple coroutines can be launched in a single thread. 
+- delay (pause the coroutine)
+- sleep (pause the entire thread)
+
+## Launch
+All coroutines need to be launched in a scope. There are many scopes you can launch a coroutine in. Some examples include:
+- GlobalScope (lives as long as the application)
+- lifecycleScope (lives as long as the components lifecycle)
+- viewModelScope (lives as long as the view model)
+```
+GlobalScope.launch {}
+GlobalScope.launch {}
+GlobalScope.launch {}
+```
+
 # Dispatchers
-Coroutine contexts describes the thread which the coroutine will be started in.
+Dispatchers can be used to control which context the coroutine will be launched.
 
 ## Contexts
 There are four provided dispatchers:
@@ -38,3 +54,6 @@ GlobalScope.launch(Dispatchers.IO) {
 
 ## DI
 You want to inject Dispatchers (generally into your ViewModels), so you are able to inject a test dispatcher during Unit Testing.
+
+## Util
+- Thread Name: `Thread.currentThread().name`
