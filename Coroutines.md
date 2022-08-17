@@ -1,0 +1,16 @@
+# Dispatchers
+Coroutine contexts describes the thread which the coroutine will be started in.
+
+There are four provided dispatchers:
+- Dispatchers.Main (UI)
+- Dispatchers.IO (Data/Network)
+- Dispatchers.Default (Complex/Long Running Calculations)
+- Dispatchers.Unconfined
+
+You can also create a new thread:
+`newSingleThreadContext(name: "anyName")`
+
+We can pass dispatchers into the launch method:
+```
+GlobalScope.launch(Dispatchers.ANY) { }
+```
