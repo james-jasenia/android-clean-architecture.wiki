@@ -19,9 +19,11 @@ All coroutines need to be launched in a scope. There are many scopes you can lau
 - viewModelScope (lives as long as the view model)
 ```
 GlobalScope.launch {}
-GlobalScope.launch {}
-GlobalScope.launch {}
+lifecycleScope {}
+viewModelScope {}
 ```
+
+`GlobalScope` should be the last resort as their are far more appropriate scopes to choose from given your use case.
 
 # Dispatchers
 Dispatchers can be used to control which context the coroutine will be launched.
