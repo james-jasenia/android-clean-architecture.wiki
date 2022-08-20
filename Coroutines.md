@@ -74,7 +74,18 @@ runBlocking {
 }
 ```
 
-You can also cancel routines using the `.cancel()` method to cancel jobs. Again, this could be useful to cancel a coroutine that is executing commands/queries that are no longer valid due to some event within the app.
+You can also cancel routines using the `.cancel()` method to cancel jobs. Again, this could be useful to cancel a coroutine that is executing commands/queries that are no longer valid due to some event within the app. You may need to manually check within the coroutine if it has been cancelled if it is performing a long job. Coroutines will only cancel if they are suspended while cancel is being called.
+
+The `withTimeout(anyDuration())` can be used to cancel any coroutine that takes longer to execute than anyDuration(). This is particularly helpful with network requests. In the example below, the coroutine will be cancelled and the network request will not complete.
+
+```
+GlobalScope.launch(anyDispatcher()) {
+    withTimeout(anyDuration()) {
+        anyNetworkReuquest_thatTakesLongerThanAnyDuration()
+    }
+}
+```
+```
 
 # Dependency Injection
 You want to inject Dispatchers (generally into your ViewModels), so you are able to inject a test dispatcher during Unit Testing.
