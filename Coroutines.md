@@ -85,10 +85,17 @@ GlobalScope.launch(anyDispatcher()) {
     }
 }
 ```
-```
 
 ## Async/Await
-
+Async will return a `Deferred`. You can use `await()` to access the underlying value once the `async` scope has completed execution. The value of the last line in the async scope is what is returned as a `Deferred` wrapped type.
+```
+GlobalScope.launch(anyDispatcher()) {
+    val answer1 = async { getRequestOne() }
+    val answer2 = async { getRequestTwo() }
+    Log.d(anyTag(), ${answer1.await()})
+    Log.d(anyTag(), ${answer2.await()})
+}
+```
 
 # Dependency Injection
 You want to inject Dispatchers (generally into your ViewModels), so you are able to inject a test dispatcher during Unit Testing.
