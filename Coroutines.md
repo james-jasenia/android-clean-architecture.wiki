@@ -52,6 +52,15 @@ GlobalScope.launch(Dispatchers.IO) {
 }
 ```
 
+## Thread Blocking
+You can use `runBlocking` to block the thread the coroutine was initialised in. The most common use case for this is testing.
+
+```
+runBlocking {
+    delay(anyDuration()) //Blocks the entire thread for anyDuration()
+}
+```
+
 # Dependency Injection
 You want to inject Dispatchers (generally into your ViewModels), so you are able to inject a test dispatcher during Unit Testing.
 
