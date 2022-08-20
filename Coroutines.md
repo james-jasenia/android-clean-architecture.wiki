@@ -61,6 +61,19 @@ runBlocking {
 }
 ```
 
+## Synchronous Coroutines
+Use cases where you need to add synchronous behaviour to coroutines can be done via jobs. When you create a coroutines, you can store it as a job. Using the `join()` method you are able to suspend execution of a dependent coroutine until your initial coroutine has completed. This _might_ be useful alternative to daisy chaining queries and commands together.  
+```
+val job = GlobalScope.launch {
+    //job behaviour
+}
+
+runBlocking {
+    job.join()
+    //Behaviour that is dependent upon job completing
+}
+```
+
 # Dependency Injection
 You want to inject Dispatchers (generally into your ViewModels), so you are able to inject a test dispatcher during Unit Testing.
 
