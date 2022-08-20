@@ -6,7 +6,7 @@ Repo: https://github.com/Kotlin/kotlinx.coroutines
 def coroutines_version = 'x.y.z-any'
 implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:$coroutines_version"
 implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:$coroutines_version"
-implementation "org.jetbrains.kotlinx:kotlinx-coroutines-test:$coroutines_version"
+androidTestImplementation "org.jetbrains.kotlinx:kotlinx-coroutines-test:$coroutines_version"
 
 // Lifecycle Dependencies
 def arch_version = 'x.y.z-any'
