@@ -29,7 +29,7 @@ lifecycleScope {}
 viewModelScope {}
 ```
 
-`GlobalScope` should be the last resort as their are far more appropriate scopes to choose from given your use case.
+`GlobalScope` should be the last resort as their are far more appropriate scopes to choose from given your use case. The danger of using `GlobalScope` is that it is only destroyed when the app closes or the coroutine completes. This can cause memory leaks. Most of the time, you want to use lifecycle aware scopes.
 
 # Dispatchers
 Dispatchers can be used to control which context the coroutine will be launched.
