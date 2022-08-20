@@ -106,7 +106,7 @@ GlobalScope.launch(anyDispatcher()) {
 ```
 
 ## Task
-When using coroutines with framework such as Retrofit or Firebase, their suspend functions will return a `Task`. Similar to `Deferred`, you can access the underlying value by using the `await()` function. In cases of network calls, you might want to access the `Response` type rather than the value of a success, in order to handle errors. You can access the response object by using `.awaitResponse()`. 
+When using coroutines with framework such as Retrofit or Firebase, their suspend functions will return a `Task`. Similar to `Deferred`, you can access the underlying value by using the `await()` function. In cases of network calls, you might want to access the `Response` type rather than the value of a success, in order to handle errors. You can access the response object by using `.awaitResponse()`. This is not necessary if you make your Retrofit interface methods `suspend` functions that return a `Response`.
 
 # Dependency Injection
 You want to inject Dispatchers (generally into your ViewModels), so you are able to inject a test dispatcher during Unit Testing.
