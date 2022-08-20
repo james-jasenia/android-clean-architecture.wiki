@@ -2,9 +2,15 @@
 Repo: https://github.com/Kotlin/kotlinx.coroutines
 
 ```
-def coroutines_version = x.y.z
+// Core Dependencies
+def coroutines_version = 'x.y.z-any'
 implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:$coroutines_version"
 implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:$coroutines_version"
+
+// Lifecycle Dependencies
+def arch_version = 'x.y.z-any'
+implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:$arch_version"
+implementation "androidx.lifecycle:lifecycle-runtime-ktx:$arch_version"
 ```
 
 # Coroutines
