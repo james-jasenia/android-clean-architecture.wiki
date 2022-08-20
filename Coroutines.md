@@ -74,6 +74,8 @@ runBlocking {
 }
 ```
 
+You can also cancel routines using the `.cancel()` method to cancel jobs. Again, this could be useful to cancel a coroutine that is executing commands/queries that are no longer valid due to some event within the app.
+
 # Dependency Injection
 You want to inject Dispatchers (generally into your ViewModels), so you are able to inject a test dispatcher during Unit Testing.
 
