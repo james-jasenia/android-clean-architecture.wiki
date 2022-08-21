@@ -1,2 +1,0 @@
-# Testing Coroutines with Turbine
-
