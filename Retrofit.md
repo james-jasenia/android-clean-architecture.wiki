@@ -36,6 +36,36 @@ data class anyDTO {
     }
 
 ```
+# Repository Interface
+```
+interface Repository {
+    suspend fun anyGetRequest(): Result<DomainModel>
+}
+```
+
+# Repository Implementation
+```
+class RepositoryImpl @Inject constructor(
+    private val api: API
+) : Repository {
+    override suspend fun anyGetRequest(): Result<DomainModel> {
+        val response = try {
+            api.anyGetRequest()
+        } catch(error: IOException) {
+            return Result.failure(error)
+        } catch(error: HttpException) {
+            return Result.failure(error)
+        }
+
+        return if(response.isSuccessful && response.body() != null) {
+            val model = response.body()!!.map { it.toDomainModel() }
+            Result.success(model)
+        } else {
+            Result.failure(Error())
+        }
+    }
+}
+```
 
 # Utils
 - Kotlin data class from JSON 
