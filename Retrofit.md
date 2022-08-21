@@ -1,4 +1,6 @@
 # Interface
+The interface defines all of your requests.
+
 ```
 interface API {
     @GET("/anyPath")
@@ -17,6 +19,7 @@ interface API {
 ```
 
 # DTO
+Model representing the models that API will return.
 ```
 data class anyDTO {
      val anyProperty: Any
@@ -37,6 +40,7 @@ data class anyDTO {
 
 ```
 # Repository Interface
+This will live in your domain package and keep it decoupled from any concrete implementation of frameworks.
 ```
 interface Repository {
     suspend fun anyGetRequest(): Result<DomainModel>
