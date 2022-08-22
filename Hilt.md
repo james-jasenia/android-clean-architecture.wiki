@@ -72,7 +72,26 @@ class BeersListActivity: AppCompatActivity() {
 }
 ```
 
-# @Singleton/@Provides
+# Dealing with multiple types
+You can use `@Named` to differentiate between identical types in your `AppModule`.
+
+```
+@Provides
+@Singleton
+fun providesService(@Named("dependency1") name: String): AnyType {
+    return AnyType(name: name)
+}
+
+@Provides
+@Singleton
+@Named("dependency1")
+fun providesName1() = "name1"
+
+@Provides
+@Singleton
+@Named("dependency2")
+fun providesName2() = "name2"
+```
 
 # @Inject construct()
 ```
