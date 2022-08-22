@@ -50,9 +50,27 @@ object AppModule {
     }
 }
 ```
+
 # @HiltViewModel
+```
+@HiltViewModel
+class AnyViewModel @Inject constructor(
+    private val anyUseCase: AnyUseCase,
+    private val dispatchers: DispatcherProvider
+) : ViewModel() {
+```
+
+# @HiltAndroidApp
+@HiltAndroidApp
+class AnyApplication: Application()
 
 # @AndroidEntryPoint
+```
+@AndroidEntryPoint
+class BeersListActivity: AppCompatActivity() {
+    private val viewModel: GetBeersViewModel by viewModels()
+}
+```
 
 # @Singleton/@Provides
 
