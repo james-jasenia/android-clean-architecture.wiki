@@ -109,3 +109,6 @@ class BeersRepositoryImpl() : BeersRepository {
     private lateinit var anyService: AnyService
 }
 ```
+
+# Lazy
+You can use lazy injection when your objects depend on other objects that are not known at compile time.
