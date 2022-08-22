@@ -1,6 +1,5 @@
 # kapt
 - Compile time injected (compared to a service locator at run time)
-- 
 
 # AppModule
 You can declare the component that you want your dependencies injected into using the `@InstallIn(context)`.
