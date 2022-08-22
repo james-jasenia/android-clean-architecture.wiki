@@ -93,9 +93,19 @@ fun providesName1() = "name1"
 fun providesName2() = "name2"
 ```
 
-# @Inject construct()
+# @Inject 
+## construct()
 ```
 class BeersRepositoryImpl @Inject constructor(
     private val api: PunkApi
 ) : BeersRepository
+```
+
+## field
+```
+class BeersRepositoryImpl() : BeersRepository {
+
+    @Inject
+    private lateinit var anyService: AnyService
+}
 ```
