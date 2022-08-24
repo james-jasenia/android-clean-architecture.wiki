@@ -9,5 +9,7 @@ Picasso.get()
     .load(anyUrl())
     .resize(50, 50)
     .centerCrop()
+    .placeholder(anyPlacerholderImage())
+    .error(anyErrorImage())
     .into(imageView)
 ```
